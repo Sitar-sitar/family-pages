@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理者画面 | 家族ページ</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; margin: 0; padding: 24px; background: #111; color: #eee; min-height: 100vh; }
+  a.back { color: #9ecbff; text-decoration: none; font-size: 14px; }
+  .panel { max-width: 420px; margin: 32px auto 0; padding: 28px 24px; border-radius: 12px; background: #1e1e1e; border: 1px solid #333; }
+  h1 { font-size: 22px; margin: 0 0 6px; text-align: center; }
+  p.sub { margin: 0 0 24px; text-align: center; color: #aaa; font-size: 13px; }
+  label { display: block; margin: 16px 0 6px; font-size: 14px; color: #ccc; }
+  input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; font-size: 16px; }
+  input:focus { outline: 2px solid #c0392b; outline-offset: 1px; border-color: #c0392b; }
+  button { width: 100%; margin-top: 24px; padding: 13px; border: none; border-radius: 8px; background: #c0392b; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button:active { opacity: 0.85; }
+  .info { max-width: 420px; margin: 16px auto 0; padding: 16px 20px; border-radius: 12px; background: #1e1e1e; border: 1px solid #333; font-size: 14px; }
+  .info h2 { font-size: 15px; margin: 0 0 8px; color: #ccc; }
+  .info p { margin: 4px 0; }
+  .info .pw { font-size: 18px; font-weight: bold; letter-spacing: 2px; color: #fff; }
+  p.note { max-width: 420px; margin: 16px auto 0; text-align: center; color: #888; font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<a class="back" href="../">&larr; 家族ページ トップへ</a>
+
+<div class="panel">
+  <h1>管理者画面</h1>
+  <p class="sub">管理者ログイン</p>
+  <form onsubmit="return false;">
+    <label for="username">ユーザー名</label>
+    <input type="text" id="username" name="username" autocomplete="off" placeholder="ユーザー名を入力">
+    <label for="password">パスワード</label>
+    <input type="password" id="password" name="password" autocomplete="off" placeholder="パスワードを入力">
+    <button type="submit">ログイン</button>
+  </form>
+</div>
+
+<div class="info">
+  <h2>ログイン情報</h2>
+  <p>管理者パスワード：<span class="pw">0329</span></p>
+</div>
+
+<p class="note">※これは家族内の遊び用のフェイク画面です。<br>ログイン機能は実装されていません。</p>
+
+</body>
+</html>
