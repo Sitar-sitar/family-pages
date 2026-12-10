@@ -672,7 +672,7 @@ footer p{margin:6px 0}
 
 <!-- STATS -->
 <section id="stats">
-<div class="sec-head"><div><div class="kicker">戦績検索 ・ 試作版</div><h2>ユーザーIDで自分の戦績を見る</h2><p>プレイヤーIDとプラットフォームを入れて検索すると、レベルやランクなどの戦績を表示します。データは非公式API（ApexLegendsStatus）から取得しています。PCの人はSteam名ではなく、紐づいているEA（Origin）アカウント名を入れてください。レジェンド別の数値は、ゲーム内でバナートラッカーに設定している項目が中心です。</p></div></div>
+<div class="sec-head"><div><div class="kicker">戦績検索 ・ 試作版</div><h2>ユーザーIDで自分の戦績を見る</h2><p>プレイヤーIDとプラットフォームを入れて検索すると、レベルやランクなどの戦績を表示します。データは非公式API（ApexLegendsStatus）から取得しています。PCの人はSteam名ではなく、紐づいているEA（Origin）アカウント名を入れてください。レジェンド別の数値は、ゲーム内でバナートラッカーに設定している項目が中心です。総キル・総ダメージはトラッカーの集計値のため、実際の累計と異なる場合があります。</p></div></div>
 <form class="request-box stats-form" id="statsForm" novalidate>
 <label for="statsPlayer">プレイヤーID</label>
 <input type="text" id="statsPlayer" name="player" maxlength="64" autocomplete="off" placeholder="例：EA ID / PSN ID / Xbox ゲーマータグ">
@@ -898,7 +898,7 @@ reqSubmit.textContent = 'リクエストを送る';
     submitBtn.disabled = true;
     statusEl.textContent='戦績を取得しています…';
     resultEl.hidden = true;
-    var url = 'https://api.apexlegendsstatus.com/bridge?version=5&auth=' + encodeURIComponent(ALS_API_KEY) + '&player=' + encodeURIComponent(player) + '&platform=' + encodeURIComponent(platform);
+    var url = 'https://api.apexlegendsstatus.com/bridge?version=5&merge=1&removeMerged=1&auth=' + encodeURIComponent(ALS_API_KEY) + '&player=' + encodeURIComponent(player) + '&platform=' + encodeURIComponent(platform);
     fetch(url).then(function(res){
       return res.json().catch(function(){ return null; }).then(function(data){ return {ok: res.ok, data: data}; });
     }).then(function(r){
@@ -923,6 +923,8 @@ reqSubmit.textContent = 'リクエストを送る';
       addCard('総キル', fmt(pick(total, ['kills.value','career_kills.value'])));
       addCard('総ダメージ', fmt(pick(total, ['damage.value','career_damage.value'])));
       addCard('総勝利数', fmt(pick(total, ['wins.value','career_wins.value'])));
+      var kd = pick(total, ['kd.value']);
+      if(kd!==null && Number(kd)>0){ addCard('K/D', Number(kd).toFixed(2)); }
       var rt = data.realtime || {};
       if(typeof rt.isOnline !== 'undefined'){ addCard('オンライン状態', (rt.isOnline ? 'オンライン' : 'オフライン') + (rt.isInGame ? '（ゲーム中）' : '')); }
       trackersEl.innerHTML = '';
