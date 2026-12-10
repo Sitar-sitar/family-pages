@@ -250,6 +250,16 @@ footer p{margin:6px 0}
 .cd b{font-size:1.15rem}
 .wrap{padding:0 12px 40px}
 }
+.stats-form select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;font-size:.95rem}
+.stats-form select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.stats-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat-card small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px}
+.stat-card strong{font-size:1.12rem;line-height:1.35}
+.stat-card img{max-width:64px;height:auto;display:block;margin-top:6px}
+.tracker-list{margin:10px 0 0;padding:0;list-style:none}
+.tracker-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-top:1px solid var(--line);font-size:.92rem}
+.tracker-list li b{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto}}
 </style>
 </head>
@@ -647,7 +657,7 @@ footer p{margin:6px 0}
 <div class="wpn"><strong>マッドマギー</strong><small>近距離の制圧力とドリルによる遮蔽物対策が評価</small></div>
 <div class="wpn"><strong>シアー</strong><small>索敵と妨害でランク戦の情報戦を支える</small></div>
 </div></div>
-<p style="margin:10px 0 0;font-size:.86rem;color:var(--muted)">ランクデータ（apexbantracker ・ 2026年12月8日時点）：プレデター到達ラインは <strong>23,172 RP</strong>。プレデター帯のレジェンド使用率トップはパスファインダーで約17.3%です（集計方法の違いにより、XP Temple の約20%とは数値が異なります）。<br><a class="redlink" href="https://xptemple.com/posts/apex-legends-tier-list-season-31/" target="_blank" rel="noopener">XP Temple のTier表全文 →</a>　／　<a class="redlink" href="https://apexbantracker.com/recap/31-1" target="_blank" rel="noopener">apexbantracker の集計 →</a></p>
+<p style="margin:10px 0 0;font-size:.86rem;color:var(--muted)">ランクデータ（apexbantracker ・ 2026年12月9日時点）：プレデター到達ラインは <strong>19,370 RP</strong>。前日（12月8日）の23,172 RPから大きく下がっています。<br><a class="redlink" href="https://xptemple.com/posts/apex-legends-tier-list-season-31/" target="_blank" rel="noopener">XP Temple のTier表全文 →</a>　／　<a class="redlink" href="https://apexbantracker.com/recap/31-1" target="_blank" rel="noopener">apexbantracker の集計 →</a></p>
 </div>
 
 <h3 style="margin:20px 0 4px;font-size:1.05rem">おすすめロードアウト（中距離＋近距離の組み合わせが基本）</h3>
@@ -658,6 +668,30 @@ footer p{margin:6px 0}
 <div class="loadout"><div class="pair">R-301 ＋ ピースキーパー</div><h4>建物・最終円向け</h4><p>強化されたピースキーパーで近距離を制する構成。ストロングホールドや市街地の戦闘と好相性です。</p></div>
 </div>
 <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Tierの根拠：Respawn公式デザイナーノートの使用データとCipherパッチノートを土台に、メディア評価（pley.gg／GamesNews、いずれも2026年11月12日確認時点のS31評価）を突き合わせて作成。メディア間で順位が割れる武器（例：R-99、ピースキーパー）は、公式データでの位置とS31の変更方向を優先して置いています。詳しくは下の出典リンクへ。</p>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+<div class="sec-head"><div><div class="kicker">戦績検索 ・ 試作版</div><h2>ユーザーIDで自分の戦績を見る</h2><p>プレイヤーIDとプラットフォームを入れて検索すると、レベルやランクなどの戦績を表示します。データは非公式API（ApexLegendsStatus）から取得しています。PCの人はSteam名ではなく、紐づいているEA（Origin）アカウント名を入れてください。レジェンド別の数値は、ゲーム内でバナートラッカーに設定している項目が中心です。</p></div></div>
+<form class="request-box stats-form" id="statsForm" novalidate>
+<label for="statsPlayer">プレイヤーID</label>
+<input type="text" id="statsPlayer" name="player" maxlength="64" autocomplete="off" placeholder="例：EA ID / PSN ID / Xbox ゲーマータグ">
+<label for="statsPlatform">プラットフォーム</label>
+<select id="statsPlatform" name="platform">
+<option value="PC">PC（Origin / Steam）</option>
+<option value="PS4">PlayStation（PS4 / PS5）</option>
+<option value="X1">Xbox</option>
+</select>
+<p style="margin:14px 0 0"><button class="btn btn-red" id="statsSubmit" type="submit">戦績を見る</button></p>
+<p class="request-status" id="statsStatus" role="status" aria-live="polite"></p>
+</form>
+<div id="statsResult" hidden>
+<div class="stats-results" id="statsCards"></div>
+<div class="stat-card" id="statsLegendCard" style="margin-top:10px" hidden>
+<small>選択中のレジェンド：<span id="statsLegendName"></span></small>
+<ul class="tracker-list" id="statsTrackers"></ul>
+</div>
+</div>
 </section>
 
 <!-- TIMELINE -->
@@ -734,7 +768,7 @@ footer p{margin:6px 0}
 <li>pley.gg — シーズン31 武器Tier表（2026年11月11日更新）： <a href="https://pley.gg/apex-legends/apex-legends-weapon-tier-list/" target="_blank" rel="noopener">pley.gg/apex-legends/apex-legends-weapon-tier-list/</a></li>
 <li>GamesNews — シーズン31 最強武器・Tierとメタ解説（公式デザイナーノートの使用データに基づく）： <a href="https://www.gamesnews.gg/guides/apex-legends-best-weapons-season-31-tier-list" target="_blank" rel="noopener">gamesnews.gg/guides/apex-legends-best-weapons-season-31-tier-list</a></li>
 <li>boostingxp — ランクド・ラダー第5回（最終回）の日程とシーズン32での廃止まとめ： <a href="https://boostingxp.com/blog/apex-legends/apex-ranked-ladders" target="_blank" rel="noopener">boostingxp.com/blog/apex-legends/apex-ranked-ladders</a></li>
-<li>apexbantracker — シーズン31 スプリット1 ランク集計（プレデター到達ライン 23,172 RP ・ 2026年12月8日時点）： <a href="https://apexbantracker.com/recap/31-1" target="_blank" rel="noopener">apexbantracker.com/recap/31-1</a></li>
+<li>apexbantracker — シーズン31 スプリット1 ランク集計（プレデター到達ライン 19,370 RP ・ 2026年12月9日時点）： <a href="https://apexbantracker.com/recap/31-1" target="_blank" rel="noopener">apexbantracker.com/recap/31-1</a></li>
 <li>XP Temple — シーズン31 レジェンドTier表（2026年12月5日時点）： <a href="https://xptemple.com/posts/apex-legends-tier-list-season-31/" target="_blank" rel="noopener">xptemple.com/posts/apex-legends-tier-list-season-31/</a></li>
 </ul>
 </div>
@@ -838,6 +872,81 @@ reqSubmit.disabled = false;
 reqSubmit.textContent = 'リクエストを送る';
 });
 });
+})();
+</script>
+<script>
+(function(){
+  var ALS_API_KEY = '0d9a5387effbabc45a28f801bcd89131';
+  var form = document.getElementById('statsForm');
+  if(!form) return;
+  var statusEl = document.getElementById('statsStatus');
+  var submitBtn = document.getElementById('statsSubmit');
+  var resultEl = document.getElementById('statsResult');
+  var cardsEl = document.getElementById('statsCards');
+  var legendCard = document.getElementById('statsLegendCard');
+  var legendNameEl = document.getElementById('statsLegendName');
+  var trackersEl = document.getElementById('statsTrackers');
+  function fmt(n){ if(n===null||n===undefined||n==='') return null; var v = Number(n); return isNaN(v) ? String(n) : v.toLocaleString('ja-JP'); }
+  function pick(obj, paths){ for(var i=0;i<paths.length;i++){ var v=obj; var parts=paths[i].split('.'); var ok=true; for(var j=0;j<parts.length;j++){ if(v && typeof v==='object' && parts[j] in v){ v=v[parts[j]]; } else { ok=false; break; } } if(ok && v!==null && v!==undefined && v!=='') return v; } return null; }
+  function addCard(label, value, img){ if(value===null||value===undefined||value==='') return; var d=document.createElement('div'); d.className='stat-card'; var s=document.createElement('small'); s.textContent=label; var b=document.createElement('strong'); b.textContent=value; d.appendChild(s); d.appendChild(b); if(img){ var im=document.createElement('img'); im.src=img; im.alt=''; d.appendChild(im); } cardsEl.appendChild(d); }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var player = document.getElementById('statsPlayer').value.trim();
+    var platform = document.getElementById('statsPlatform').value;
+    if(!player){ statusEl.textContent='プレイヤーIDを入力してください。'; return; }
+    if(!ALS_API_KEY || ALS_API_KEY==='__ALS_API_KEY__'){ statusEl.textContent='準備中です（APIキー設定待ち）。'; return; }
+    submitBtn.disabled = true;
+    statusEl.textContent='戦績を取得しています…';
+    resultEl.hidden = true;
+    var url = 'https://api.apexlegendsstatus.com/bridge?version=5&auth=' + encodeURIComponent(ALS_API_KEY) + '&player=' + encodeURIComponent(player) + '&platform=' + encodeURIComponent(platform);
+    fetch(url).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){ return {ok: res.ok, data: data}; });
+    }).then(function(r){
+      submitBtn.disabled = false;
+      var data = r.data;
+      if(!r.ok || !data || data.Error || !data.global){
+        var msg = (data && (data.Error || data.error)) ? String(data.Error || data.error) : 'プレイヤーが見つかりませんでした。IDとプラットフォームを確認してください。';
+        statusEl.textContent = msg;
+        return;
+      }
+      var g = data.global || {};
+      var rank = g.rank || {};
+      var total = data.total || {};
+      cardsEl.innerHTML = '';
+      addCard('プレイヤー名', g.name || player);
+      var lvl = pick(g, ['level']);
+      var prestige = pick(g, ['levelPrestige']);
+      addCard('レベル', lvl===null ? null : ('Lv. ' + fmt(lvl) + (prestige ? '（プレステージ ' + prestige + '）' : '')));
+      var rankLabel = rank.rankName ? (rank.rankName + (rank.rankDiv ? ' ' + rank.rankDiv : '')) : null;
+      addCard('現在のランク', rankLabel, rank.rankImg || null);
+      addCard('ランクスコア（RP）', fmt(rank.rankScore));
+      addCard('総キル', fmt(pick(total, ['kills.value','career_kills.value'])));
+      addCard('総ダメージ', fmt(pick(total, ['damage.value','career_damage.value'])));
+      addCard('総勝利数', fmt(pick(total, ['wins.value','career_wins.value'])));
+      var rt = data.realtime || {};
+      if(typeof rt.isOnline !== 'undefined'){ addCard('オンライン状態', (rt.isOnline ? 'オンライン' : 'オフライン') + (rt.isInGame ? '（ゲーム中）' : '')); }
+      trackersEl.innerHTML = '';
+      var sel = (data.legends && data.legends.selected) || null;
+      if(sel && sel.LegendName){
+        legendNameEl.textContent = sel.LegendName;
+        var shown = 0;
+        (sel.data || []).forEach(function(t){
+          if(!t || typeof t.value==='undefined') return;
+          var li=document.createElement('li');
+          var name=document.createElement('span'); name.textContent = t.name || '';
+          var val=document.createElement('b'); val.textContent = fmt(t.value);
+          li.appendChild(name); li.appendChild(val);
+          trackersEl.appendChild(li); shown++;
+        });
+        legendCard.hidden = (shown===0);
+      } else { legendCard.hidden = true; }
+      resultEl.hidden = false;
+      statusEl.textContent = '戦績を表示しました。';
+    }).catch(function(){
+      submitBtn.disabled = false;
+      statusEl.textContent = '取得に失敗しました。通信環境を確認して、もう一度試してください。';
+    });
+  });
 })();
 </script>
 </body>
